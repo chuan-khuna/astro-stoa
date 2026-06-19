@@ -19,7 +19,56 @@ const pageTitle = entry.data.excerpt
   : `Quote — ${site.name}`;
 ---
 
-<ProseLayout title={pageTitle} back={{ href: "/quotes", label: "All quotes" }}>
+{
+  entry.data.glossed ? (
+    <ProseLayout title={pageTitle} narrow={false}>
+      <main class="mx-auto max-w-5xl px-[clamp(1rem,5vw,3rem)] py-12">
+        <a
+          href="/quotes"
+          class="mb-8 inline-block font-body text-[0.563rem] tracking-[0.12em] uppercase text-muted no-underline transition-colors duration-150 hover:text-ink"
+        >
+          &larr; All quotes
+        </a>
+
+        <header class="mb-10 text-center">
+          {entry.data.source && (
+            <p class="mb-4 font-body text-[0.72rem] tracking-[0.42em] uppercase text-accent">
+              {entry.data.source}
+            </p>
+          )}
+          {entry.data.excerpt && (
+            <h1 class="font-display text-[clamp(1.8rem,5vw,3rem)] font-light italic leading-[1.1] text-ink [text-wrap:balance]">
+              {entry.data.excerpt}
+            </h1>
+          )}
+          {entry.data.author && (
+            <p class="mt-4 font-display italic text-neutral">
+              {entry.data.author}
+            </p>
+          )}
+          <p class="mx-auto mt-6 max-w-[46ch] font-body text-[0.82rem] tracking-[0.02em] text-muted">
+            Tap a phrase — the English and Thai highlight together.
+            <span class="mt-0.5 block">
+              แตะที่วลีหนึ่ง อังกฤษและไทยจะไฮไลต์พร้อมกัน
+            </span>
+          </p>
+        </header>
+
+        <Content />
+
+        {entry.data.tags && entry.data.tags.length > 0 && (
+          <ul class="mt-8 flex flex-wrap justify-center gap-2" aria-label="Tags">
+            {entry.data.tags.map((tag) => (
+              <li class="border border-rule px-2 py-0.5 font-body text-[0.5rem] tracking-[0.1em] uppercase text-muted">
+                {tag}
+              </li>
+            ))}
+          </ul>
+        )}
+      </main>
+    </ProseLayout>
+  ) : (
+    <ProseLayout title={pageTitle} back={{ href: "/quotes", label: "All quotes" }}>
 
   <blockquote>
     <span
@@ -74,4 +123,6 @@ const pageTitle = entry.data.excerpt
     </div>
   )}
 
-</ProseLayout>
+    </ProseLayout>
+  )
+}

@@ -1,0 +1,144 @@
+---
+/**
+ * Interactive "glossed" reading: a passage of <Sentence>s on the left, their
+ * <Marginalia> on the right. Tapping a sentence reveals its gloss.
+ *
+ * Sentences go in the default slot; marginalia in the `margin` slot:
+ *
+ * <Glossed>
+ *   <Sentence id="1" th="…">…</Sentence>
+ *   <Fragment slot="margin">
+ *     <Marginalia id="overall" …>…</Marginalia>
+ *     <Marginalia id="1" …>…</Marginalia>
+ *   </Fragment>
+ * </Glossed>
+ */
+interface Props {
+  /** Label above the passage column. */
+  passageLabel?: string;
+  /** Label above the marginalia column. */
+  marginLabel?: string;
+}
+
+const { passageLabel = "The passage", marginLabel = "Marginalia" } =
+  Astro.props;
+---
+
+<div
+  data-glossed
+  class="not-prose grid grid-cols-1 border border-rule bg-paper md:grid-cols-[1.08fr_0.92fr]"
+>
+  <section class="border-b border-rule p-[clamp(1.25rem,2.6vw,2.5rem)] md:border-b-0 md:border-r">
+    <p class="mb-5 text-[0.66rem] tracking-[0.32em] uppercase text-muted">
+      {passageLabel}
+    </p>
+    <div class="flex flex-col">
+      <slot />
+    </div>
+  </section>
+
+  <aside class="bg-paper-2 p-[clamp(1.25rem,2.6vw,2.5rem)]">
+    <p class="mb-5 text-[0.66rem] tracking-[0.32em] uppercase text-muted">
+      {marginLabel}
+    </p>
+    <div class="gloss-stack">
+      <slot name="margin" />
+    </div>
+  </aside>
+</div>
+
+<style>
+  /* Entrance fade for the active gloss — cannot be expressed via the toggled
+     [hidden] attribute with Tailwind utilities alone. */
+  .gloss:not([hidden]) {
+    animation: gloss-fade 0.35s var(--ease-out, ease);
+  }
+  @keyframes gloss-fade {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gloss:not([hidden]) {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const ROMAN = [
+    "i",
+    "ii",
+    "iii",
+    "iv",
+    "v",
+    "vi",
+    "vii",
+    "viii",
+    "ix",
+    "x",
+    "xi",
+    "xii",
+  ];
+
+  function wire(root: HTMLElement) {
+    const segs = Array.from(root.querySelectorAll<HTMLElement>(".seg"));
+    const glosses = Array.from(root.querySelectorAll<HTMLElement>(".gloss"));
+    const byId = new Map(glosses.map((g) => [g.dataset.i ?? "", g]));
+
+    // Number glosses to match the order their sentences appear.
+    segs.forEach((seg, i) => {
+      const gloss = byId.get(seg.dataset.i ?? "");
+      const roman = gloss?.querySelector<HTMLElement>(".roman");
+      if (roman) roman.textContent = ROMAN[i] ?? String(i + 1);
+    });
+
+    let active: string | null = null;
+
+    function show(id: string | null) {
+      glosses.forEach((g) => {
+        g.hidden = g.dataset.i !== (id ?? "overall");
+      });
+      // Fall back to the overall note (or nothing) when id is unknown.
+      if (id !== null && !byId.has(id)) show(null);
+    }
+
+    function select(id: string) {
+      if (active === id) {
+        active = null;
+        segs.forEach((s) => s.setAttribute("aria-pressed", "false"));
+        show(null);
+        return;
+      }
+      active = id;
+      segs.forEach((s) =>
+        s.setAttribute("aria-pressed", String(s.dataset.i === id)),
+      );
+      show(id);
+
+      // On the stacked single-column layout, bring the revealed gloss into view.
+      if (window.matchMedia("(max-width: 767px)").matches) {
+        byId
+          .get(id)
+          ?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    segs.forEach((seg) => {
+      const id = seg.dataset.i;
+      if (!id) return;
+      seg.addEventListener("click", () => select(id));
+    });
+
+    show(null);
+  }
+
+  document
+    .querySelectorAll<HTMLElement>("[data-glossed]")
+    .forEach((root) => wire(root));
+</script>

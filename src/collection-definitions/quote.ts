@@ -9,5 +9,8 @@ export const quotes = defineCollection({
     source: z.string().optional(),
     tags: z.array(z.string()).optional(),
     excerpt: z.string().optional(),
+    // When true, the body is rendered as an interactive "glossed" reading
+    // (a <Glossed> leaf of <Sentence>/<Marginalia> pairs) instead of prose.
+    glossed: z.boolean().optional(),
   }),
 });

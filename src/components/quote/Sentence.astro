@@ -1,0 +1,37 @@
+---
+/**
+ * One tappable sentence inside a <Glossed> passage.
+ *
+ * English text is the default slot; the Thai rendering is passed via the
+ * `th` prop. Tapping the sentence highlights it and reveals the matching
+ * <Marginalia id="…"> in the side column. The `id` links the two.
+ *
+ * <Sentence id="1" th="จงระลึก…">Remember how long…</Sentence>
+ */
+interface Props {
+  id: string | number;
+  th?: string;
+}
+
+const { id, th } = Astro.props;
+---
+
+<button
+  type="button"
+  class="seg group block w-full text-left cursor-pointer border-l-2 border-transparent pl-4 -ml-4 py-2 transition-colors duration-200 aria-pressed:border-accent aria-pressed:bg-accent/10"
+  data-i={String(id)}
+  aria-pressed="false"
+>
+  <span
+    class="seg-en block font-display text-[clamp(1.05rem,2vw,1.25rem)] leading-[1.7] text-ink underline decoration-dotted decoration-rule underline-offset-[0.3em] decoration-[1.5px] transition-colors group-hover:decoration-accent group-aria-pressed:decoration-solid group-aria-pressed:decoration-accent"
+  >
+    <slot />
+  </span>
+  {
+    th && (
+      <span class="seg-th mt-1 block font-body text-[clamp(0.9rem,1.7vw,1.02rem)] leading-[1.85] text-muted">
+        {th}
+      </span>
+    )
+  }
+</button>
