@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="th">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Meditations II · 4 — glossed</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Trirong:ital,wght@0,400;0,500;1,400&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            :root {
+                --slate: #1e242c;
+                --vellum: #ece3d0;
+                --vellum-edge: #e0d5bd;
+                --margin: #e6ddc8;
+                --margin-edge: #dcd1b6;
+                --ink: #2a2e34;
+                --sepia: #665d4c;
+                --sepia-soft: #8a7f68;
+                --gold: #a87f2e;
+                --gold-soft: #c8a85a;
+                --rule: #c3b596;
+            }
+            * {
+                box-sizing: border-box;
+            }
+            html,
+            body {
+                margin: 0;
+            }
+            body {
+                background: var(--slate);
+                background-image: radial-gradient(
+                    120% 80% at 50% -10%,
+                    #2c343e 0%,
+                    var(--slate) 55%,
+                    #161b21 100%
+                );
+                color: var(--ink);
+                font-family: "EB Garamond", Georgia, serif;
+                line-height: 1.5;
+                min-height: 100vh;
+                padding: clamp(18px, 4vw, 56px) clamp(12px, 3vw, 40px);
+            }
+            .frame {
+                max-width: 1080px;
+                margin: 0 auto;
+            }
+
+            /* masthead */
+            header {
+                text-align: center;
+                color: #e9e2d2;
+                margin-bottom: clamp(20px, 4vw, 40px);
+            }
+            .eyebrow {
+                font-size: 0.72rem;
+                letter-spacing: 0.42em;
+                text-transform: uppercase;
+                color: var(--gold-soft);
+                margin: 0 0 0.9rem;
+                padding-left: 0.42em;
+            }
+            .title {
+                font-family: "Cormorant Garamond", serif;
+                font-weight: 600;
+                font-size: clamp(2.4rem, 7vw, 4.2rem);
+                line-height: 0.95;
+                margin: 0;
+                letter-spacing: 0.01em;
+            }
+            .title .num {
+                font-style: italic;
+                color: var(--gold-soft);
+            }
+            .byline {
+                font-style: italic;
+                color: #b9b1a0;
+                font-size: 1.05rem;
+                margin: 0.7rem 0 0;
+            }
+            .hint {
+                font-size: 0.82rem;
+                color: #8d8675;
+                margin: 1.1rem auto 0;
+                max-width: 46ch;
+                letter-spacing: 0.02em;
+            }
+            .hint .th {
+                font-family: "Trirong", serif;
+                display: block;
+                margin-top: 0.2rem;
+            }
+
+            /* one joined leaf, no radius, columns touch */
+            .leaf {
+                display: grid;
+                grid-template-columns: 1.08fr 0.92fr;
+                background: var(--vellum);
+                background-image: linear-gradient(
+                    180deg,
+                    #efe7d6 0%,
+                    var(--vellum-edge) 100%
+                );
+                border-radius: 0;
+                overflow: hidden;
+                box-shadow:
+                    0 1px 0 rgba(255, 255, 255, 0.4) inset,
+                    0 28px 56px -28px rgba(0, 0, 0, 0.7),
+                    0 4px 12px rgba(0, 0, 0, 0.32);
+            }
+            .col {
+                display: flex;
+                flex-direction: column;
+                min-width: 0;
+            }
+            .col-right {
+                background: var(--margin);
+                background-image: linear-gradient(
+                    180deg,
+                    #ebe2cd 0%,
+                    var(--margin-edge) 100%
+                );
+                border-left: 1px solid var(--rule);
+            }
+            .col-right .zone {
+                flex: 1;
+            }
+
+            .zone {
+                padding: clamp(20px, 2.6vw, 40px);
+            }
+            .zone-top {
+                border-bottom: 1px dashed var(--rule);
+            } /* dashed split: en / th */
+
+            .card-label {
+                font-size: 0.66rem;
+                letter-spacing: 0.32em;
+                text-transform: uppercase;
+                color: var(--sepia-soft);
+                margin: 0 0 1.15rem;
+            }
+
+            /* passages */
+            .passage {
+                margin: 0;
+                text-align: left;
+            }
+            .passage-en {
+                font-size: clamp(1.18rem, 2.3vw, 1.4rem);
+                line-height: 1.9;
+                color: var(--ink);
+            }
+            .passage-th {
+                font-family: "Trirong", serif;
+                font-size: clamp(1.02rem, 2vw, 1.16rem);
+                line-height: 2.05;
+                color: var(--sepia);
+            }
+
+            .seg {
+                cursor: pointer;
+                border-radius: 0;
+                padding: 0.04em 0.1em;
+                text-decoration: underline;
+                text-decoration-color: var(--rule);
+                text-decoration-style: dotted;
+                text-underline-offset: 0.3em;
+                text-decoration-thickness: 1.5px;
+                -webkit-box-decoration-break: clone;
+                box-decoration-break: clone;
+                transition:
+                    background 0.2s ease,
+                    color 0.2s ease,
+                    text-decoration-color 0.2s ease;
+            }
+            .seg:hover {
+                background: rgba(168, 127, 46, 0.12);
+                text-decoration-color: var(--gold-soft);
+            }
+            .seg.is-hover {
+                background: rgba(168, 127, 46, 0.12);
+                text-decoration-color: var(--gold-soft);
+            }
+            .seg:focus-visible {
+                outline: 2px solid var(--gold);
+                outline-offset: 2px;
+            }
+            .seg[aria-pressed="true"] {
+                background: rgba(168, 127, 46, 0.22);
+                color: #1c1f24;
+                text-decoration-style: solid;
+                text-decoration-color: var(--gold);
+            }
+
+            /* marginalia */
+            .gloss-card {
+                animation: fade 0.35s ease;
+            }
+            @keyframes fade {
+                from {
+                    opacity: 0;
+                    transform: translateY(5px);
+                }
+                to {
+                    opacity: 1;
+                    transform: none;
+                }
+            }
+            .gloss-head {
+                display: flex;
+                align-items: baseline;
+                gap: 0.6rem;
+                margin: 0 0 1rem;
+                border-bottom: 1px solid var(--rule);
+                padding-bottom: 0.65rem;
+            }
+            .gloss-head .roman {
+                font-family: "Cormorant Garamond", serif;
+                font-style: italic;
+                font-size: 1.6rem;
+                color: var(--gold);
+                line-height: 1;
+            }
+            .gloss-head .kicker {
+                font-size: 0.66rem;
+                letter-spacing: 0.3em;
+                text-transform: uppercase;
+                color: var(--sepia-soft);
+            }
+            .gloss-head .kicker-th {
+                font-family: "Trirong", serif;
+                text-transform: none;
+                letter-spacing: 0.02em;
+                font-size: 0.92rem;
+                color: var(--sepia);
+            }
+            .gloss-en {
+                font-size: 1.05rem;
+                line-height: 1.58;
+                color: #34372d;
+                margin: 0;
+            }
+            .gloss-en em {
+                color: var(--gold);
+                font-style: italic;
+            }
+            .gloss-th {
+                font-family: "Trirong", serif;
+                font-size: 0.98rem;
+                line-height: 1.75;
+                color: var(--sepia);
+                margin: 0;
+            }
+            .gloss-th em {
+                color: var(--gold);
+                font-style: normal;
+            }
+
+            footer {
+                text-align: center;
+                color: #7d766a;
+                font-style: italic;
+                font-size: 0.84rem;
+                margin-top: clamp(18px, 3vw, 32px);
+            }
+
+            @media (max-width: 820px) {
+                .leaf {
+                    grid-template-columns: 1fr;
+                }
+                .col-right {
+                    border-left: 0;
+                    border-top: 1px dashed var(--rule);
+                }
+                .col-right .zone {
+                    flex: none;
+                }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                * {
+                    animation: none !important;
+                    transition: none !important;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="frame">
+            <header>
+                <p class="eyebrow">Marcus Aurelius · Meditations</p>
+                <h1 class="title">Book II<span class="num"> · iv</span></h1>
+                <p class="byline">A note written to himself</p>
+                <p class="hint">
+                    Tap a phrase — the English and Thai highlight together.
+                    <span class="th"
+                        >แตะที่วลีหนึ่ง อังกฤษและไทยจะไฮไลต์พร้อมกัน</span
+                    >
+                </p>
+            </header>
+
+            <div class="leaf">
+                <div class="col col-left">
+                    <section class="zone zone-top">
+                        <p class="card-label">The passage · English</p>
+                        <p class="passage passage-en" id="passage-en"></p>
+                    </section>
+                    <section class="zone">
+                        <p class="card-label">Translation · ไทย</p>
+                        <p class="passage passage-th" id="passage-th"></p>
+                    </section>
+                </div>
+
+                <div class="col col-right">
+                    <section class="zone zone-top">
+                        <p class="card-label">Marginalia · en</p>
+                        <div id="gloss-en"></div>
+                    </section>
+                    <section class="zone">
+                        <p class="card-label">Marginalia · th</p>
+                        <div id="gloss-th"></div>
+                    </section>
+                </div>
+            </div>
+
+            <footer>Meditations 2.4 — interactive reading</footer>
+        </div>
+
+        <script>
+            const overall = {
+                en: "Book 2.4 is a private jolt Marcus gives himself: stop deferring the inner work. Three truths press at once \u2014 you are part of a larger order, your mind is an <em>emanation</em> of its divine reason, and your time is finite and non\u2011returning. So the task of clearing your mind must begin <em>now</em>, not later. It is at once a meditation on mortality and a reminder of your place in the cosmos.",
+                th: "บทที่ 2.4 คือการสะกิดตัวเองของ Marcus: เลิกผัดผ่อนงานภายในเสียที ความจริงสามอย่างประดังเข้ามาพร้อมกัน \u2014 เจ้าเป็นส่วนหนึ่งของระเบียบที่ใหญ่กว่า จิตของเจ้าคือสิ่งที่ <em>แผ่ออกมา</em> จากเหตุผลศักดิ์สิทธิ์ของมัน และเวลาของเจ้ามีจำกัดและไม่ย้อนคืน ดังนั้นงานของการทำใจให้กระจ่างต้องเริ่ม <em>ตอนนี้</em> ไม่ใช่วันหน้า มันเป็นทั้งการพิจารณาความตาย (memento mori) และการเตือนถึงตำแหน่งของเราในจักรวาล",
+            };
+
+            const lines = [
+                {
+                    en: "Remember how long you\u2019ve been putting these things off for, and how many respites you\u2019ve received from the gods without making use of them.",
+                    th: "จงระลึกว่าเจ้าผัดผ่อนเรื่องเหล่านี้มานานเพียงใด และได้รับการผ่อนผันจากทวยเทพมากี่ครั้งโดยไม่เคยใช้มันเลย",
+                    kicker: "The reproach",
+                    kickerTh: "การตำหนิตน",
+                    gEn: "A self\u2011reproach for procrastination. \u201CThese things\u201D are the real work of living well \u2014 philosophy, virtue, clarity of mind. The time already granted is framed as repeated <em>gifts</em> from the gods, all of them squandered.",
+                    gTh: "การตำหนิตัวเองเรื่องการผัดวันประกันพรุ่ง \u201Cเรื่องเหล่านี้\u201D คืองานแท้จริงของการใช้ชีวิตที่ดี \u2014 การฝึกตน คุณธรรม ความกระจ่างในใจ เวลาที่ผ่านมาถูกมองว่าเป็น <em>ของขวัญ</em> จากทวยเทพครั้งแล้วครั้งเล่า ซึ่งล้วนถูกปล่อยให้สูญเปล่า",
+                },
+                {
+                    en: "But now is the most necessary time of all to perceive what cosmos you are a part of,",
+                    th: "แต่บัดนี้คือเวลาที่จำเป็นที่สุดที่จะรับรู้ว่าเจ้าเป็นส่วนหนึ่งของจักรวาลแบบใด",
+                    kicker: "The cosmos",
+                    kickerTh: "จักรวาล",
+                    gEn: "The turn from blame to urgency. <em>Cosmos</em> is not just space but an ordered, rational, living whole. To grasp it is to see yourself as one small part of a vast system running by nature \u2014 not as its center.",
+                    gTh: "จุดเปลี่ยนจากการตำหนิสู่ความเร่งด่วน <em>จักรวาล</em> (cosmos) ไม่ได้หมายถึงแค่อวกาศ แต่คือองค์รวมที่มีระเบียบ มีเหตุผล และมีชีวิต การเข้าใจมันคือการเห็นตัวเองเป็นเพียงส่วนเล็กๆ ของระบบอันยิ่งใหญ่ที่ดำเนินไปตามธรรมชาติ ไม่ใช่ศูนย์กลางของมัน",
+                },
+                {
+                    en: "and what governor of the cosmos you exist as an emanation of,",
+                    th: "และเจ้าดำรงอยู่ในฐานะการแผ่ออกมาจากผู้ปกครองจักรวาลผู้ใด",
+                    kicker: "The emanation",
+                    kickerTh: "การแผ่ออกมา",
+                    gEn: "The deepest Stoic idea here. The \u201Cgovernor\u201D is the <em>Logos</em> \u2014 the divine reason that orders all things (also called Nature, God, or Zeus). \u201CEmanation\u201D matters: your mind is not separate from this reason but a fragment flowing out of it. The intelligence in you is a piece of the divine.",
+                    gTh: "แก่นความคิดสโตอิกที่ลึกที่สุด \u201Cผู้ปกครอง\u201D คือ <em>Logos</em> \u2014 เหตุผลศักดิ์สิทธิ์ที่จัดระเบียบทุกสิ่ง (เรียกได้ว่าธรรมชาติ พระเจ้า หรือซุส) คำว่า \u201Cการแผ่ออกมา\u201D สำคัญมาก จิตของเจ้าไม่ได้แยกขาดจากเหตุผลนี้ แต่เป็นเศษเสี้ยวที่ไหลออกมาจากมัน สติปัญญาในตัวเจ้าคือชิ้นส่วนของสิ่งศักดิ์สิทธิ์",
+                },
+                {
+                    en: "and that you have a limit of circumscribed time",
+                    th: "และเจ้ามีเวลาอันจำกัดที่ถูกขีดวงล้อมไว้",
+                    kicker: "The limit",
+                    kickerTh: "ขีดจำกัด",
+                    gEn: "A blunt <em>memento mori</em>. Your time is bounded and already drawn around with a line. It is not an endless resource; the limit is fixed.",
+                    gTh: "การเตือนเรื่องความตายอย่างตรงไปตรงมา (<em>memento mori</em>) เวลาของเจ้าถูกล้อมกรอบและขีดเส้นไว้แล้ว มันไม่ใช่ทรัพยากรที่ไม่มีวันหมด ขอบเขตถูกกำหนดไว้ตายตัว",
+                },
+                {
+                    en: "which, if you do not use it to clear away the clouds, will be gone, and you will be gone, and it will not be possible again.",
+                    th: "ซึ่งหากเจ้าไม่ใช้มันเพื่อปัดเป่าเมฆหมอก มันก็จะหายไป และเจ้าก็จะหายไป และจะไม่มีโอกาสเช่นนี้อีก",
+                    kicker: "The clearing",
+                    kickerTh: "การปัดเป่า",
+                    gEn: "<em>Clouds</em> stand for mental confusion \u2014 distraction, delusion, the fog of an unexamined life. To clear them is to reach clarity and calm, the goal of Stoic practice. The closing cadence is relentless: the time goes, then you go, and the chance never returns.",
+                    gTh: "<em>เมฆหมอก</em> คือภาพแทนความสับสนในใจ \u2014 ความวอกแวก ความหลง หมอกของชีวิตที่ไม่เคยไตร่ตรอง การปัดเป่ามันคือการเข้าถึงความกระจ่างและความสงบ อันเป็นเป้าหมายของการฝึกแบบสโตอิก ประโยคปิดท้ายไล่จังหวะอย่างไม่ปรานี เวลาหมดไป แล้วเจ้าก็หมดตาม และโอกาสนั้นไม่หวนคืนอีก",
+                },
+            ];
+
+            const romans = ["i", "ii", "iii", "iv", "v"];
+            const enEl = document.getElementById("passage-en");
+            const thEl = document.getElementById("passage-th");
+            const glossEnEl = document.getElementById("gloss-en");
+            const glossThEl = document.getElementById("gloss-th");
+            let active = -1;
+
+            function buildPassage(container, key) {
+                lines.forEach((l, i) => {
+                    const s = document.createElement("span");
+                    s.className = "seg";
+                    s.dataset.i = i;
+                    s.setAttribute("role", "button");
+                    s.setAttribute("tabindex", "0");
+                    s.setAttribute("aria-pressed", "false");
+                    s.textContent = l[key];
+                    s.addEventListener("click", () => select(i));
+                    s.addEventListener("keydown", (e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            select(i);
+                        }
+                    });
+                    s.addEventListener("mouseenter", () => setHover(i, true));
+                    s.addEventListener("mouseleave", () => setHover(i, false));
+                    s.addEventListener("focus", () => setHover(i, true));
+                    s.addEventListener("blur", () => setHover(i, false));
+                    container.appendChild(s);
+                    if (i < lines.length - 1)
+                        container.appendChild(document.createTextNode(" "));
+                });
+            }
+            buildPassage(enEl, "en");
+            buildPassage(thEl, "th");
+
+            const segsAt = (i) =>
+                document.querySelectorAll('.seg[data-i="' + i + '"]');
+            function setHover(i, on) {
+                segsAt(i).forEach((s) => s.classList.toggle("is-hover", on));
+            }
+            function clearPressed() {
+                document
+                    .querySelectorAll('.seg[aria-pressed="true"]')
+                    .forEach((s) => s.setAttribute("aria-pressed", "false"));
+            }
+
+            function renderOverall() {
+                glossEnEl.innerHTML =
+                    '<div class="gloss-card"><div class="gloss-head"><span class="kicker">The whole</span></div><p class="gloss-en">' +
+                    overall.en +
+                    "</p></div>";
+                glossThEl.innerHTML =
+                    '<div class="gloss-card"><div class="gloss-head"><span class="kicker kicker-th">ภาพรวม</span></div><p class="gloss-th">' +
+                    overall.th +
+                    "</p></div>";
+            }
+            function renderLine(i) {
+                const l = lines[i];
+                glossEnEl.innerHTML =
+                    '<div class="gloss-card"><div class="gloss-head"><span class="roman">' +
+                    romans[i] +
+                    '</span><span class="kicker">' +
+                    l.kicker +
+                    '</span></div><p class="gloss-en">' +
+                    l.gEn +
+                    "</p></div>";
+                glossThEl.innerHTML =
+                    '<div class="gloss-card"><div class="gloss-head"><span class="roman">' +
+                    romans[i] +
+                    '</span><span class="kicker kicker-th">' +
+                    l.kickerTh +
+                    '</span></div><p class="gloss-th">' +
+                    l.gTh +
+                    "</p></div>";
+            }
+            function select(i) {
+                if (active === i) {
+                    active = -1;
+                    clearPressed();
+                    renderOverall();
+                    return;
+                }
+                clearPressed();
+                segsAt(i).forEach((s) =>
+                    s.setAttribute("aria-pressed", "true"),
+                );
+                active = i;
+                renderLine(i);
+                if (window.matchMedia("(max-width:820px)").matches) {
+                    glossEnEl.scrollIntoView({
+                        behavior: "smooth",
+                        block: "nearest",
+                    });
+                }
+            }
+            renderOverall();
+        </script>
+    </body>
+</html>
