@@ -22,6 +22,14 @@ interface SentenceItem {
   /** Thai text (plain). */
   th: string;
 }
+interface Footnote {
+  /** The word being defined, e.g. "cosmos". Shared across both languages. */
+  term: string;
+  /** English definition; may contain <em>. */
+  en: string;
+  /** Thai definition; may contain <em>. */
+  th: string;
+}
 interface GlossItem {
   id: string | number;
   /** Short uppercase label, e.g. "The reproach". */
@@ -32,6 +40,8 @@ interface GlossItem {
   en: string;
   /** Thai gloss; may contain <em>. */
   th: string;
+  /** Optional defined-term notes shown beneath the gloss. */
+  footnotes?: Footnote[];
 }
 interface Props {
   sentences: SentenceItem[];
@@ -145,6 +155,22 @@ const zonePad = "p-[clamp(1.25rem,2.6vw,2.5rem)]";
               class="font-body text-[1.02rem] leading-[1.6] text-ink [&_em]:not-italic [&_em]:text-accent"
               set:html={m.en}
             />
+            {m.footnotes && m.footnotes.length > 0 && (
+              <div class="mt-5 border-t border-dashed border-rule pt-4">
+                <p class="mb-2.5 text-[0.58rem] tracking-[0.28em] uppercase text-muted">
+                  Notes
+                </p>
+                <div class="flex flex-col gap-2">
+                  {m.footnotes.map((f) => (
+                    <p class="font-body text-[0.85rem] leading-[1.6] text-neutral [&_em]:not-italic [&_em]:text-accent">
+                      <span class="font-display italic text-accent">{f.term}</span>
+                      <span class="text-muted"> · </span>
+                      <Fragment set:html={f.en} />
+                    </p>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         ))
       }
@@ -175,6 +201,22 @@ const zonePad = "p-[clamp(1.25rem,2.6vw,2.5rem)]";
               class="font-body text-[0.95rem] leading-[1.75] text-neutral [&_em]:not-italic [&_em]:text-accent"
               set:html={m.th}
             />
+            {m.footnotes && m.footnotes.length > 0 && (
+              <div class="mt-5 border-t border-dashed border-rule pt-4">
+                <p class="mb-2.5 text-[0.58rem] tracking-[0.28em] uppercase text-muted">
+                  หมายเหตุ
+                </p>
+                <div class="flex flex-col gap-2">
+                  {m.footnotes.map((f) => (
+                    <p class="font-body text-[0.9rem] leading-[1.75] text-neutral [&_em]:not-italic [&_em]:text-accent">
+                      <span class="font-display italic text-accent">{f.term}</span>
+                      <span class="text-muted"> · </span>
+                      <Fragment set:html={f.th} />
+                    </p>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         ))
       }

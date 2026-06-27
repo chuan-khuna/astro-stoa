@@ -45,9 +45,15 @@ One component lives in `src/components/quote/`:
 
 **`sentences`** — array of `{ id, en, th }`. `en`/`th` are plain text.
 
-**`marginalia`** — array of `{ id, kicker?, kickerTh?, en, th }`. `en`/`th` are
-HTML strings (rendered with `set:html`). Use `id="overall"` for the note shown
-when nothing is selected; every other `id` must match a sentence `id`.
+**`marginalia`** — array of `{ id, kicker?, kickerTh?, en, th, footnotes? }`.
+`en`/`th` are HTML strings (rendered with `set:html`). Use `id="overall"` for the
+note shown when nothing is selected; every other `id` must match a sentence `id`.
+
+**`footnotes`** (optional, per gloss) — array of `{ term, en, th }` shown as a
+small "Notes / หมายเหตุ" glossary block beneath the gloss. `term` is the defined
+word (shared across both languages); `en`/`th` are the definitions (HTML, may
+contain `<em>`). The English definitions render in the EN zone, the Thai in the
+TH zone. Good for defining loaded terms — e.g. `cosmos`, `Logos`, `memento mori`.
 
 Notes:
 
@@ -55,7 +61,7 @@ Notes:
   frontmatter, so keep `excerpt`/`author`/`source` filled in.
 - Wrap emphasis words in `<em>…</em>` inside the gloss strings — they render in
   the accent colour.
-- Roman numerals on each gloss are assigned automatically by sentence order
+- A sequence number on each gloss is assigned automatically by sentence order
   (`overall` gets none).
 
 ### Glossed example
@@ -78,6 +84,14 @@ export const sentences = [
 export const marginalia = [
   { id: "overall", kicker: "The whole", kickerTh: "ภาพรวม", en: `A private jolt Marcus gives himself…`, th: `การสะกิดตัวเองของ Marcus…` },
   { id: "1", kicker: "The reproach", kickerTh: "การตำหนิตน", en: `A self‑reproach for <em>procrastination</em>…`, th: `การตำหนิตัวเองเรื่องการผัดวันประกันพรุ่ง…` },
+  {
+    id: "2", kicker: "The cosmos", kickerTh: "จักรวาล",
+    en: `<em>Cosmos</em> is not just space but an ordered, living whole…`,
+    th: `<em>จักรวาล</em> ไม่ได้หมายถึงแค่อวกาศ แต่คือองค์รวมที่มีระเบียบ…`,
+    footnotes: [
+      { term: "cosmos", en: `From Greek <em>kosmos</em>, "ordered whole".`, th: `จากภาษากรีก <em>kosmos</em> แปลว่า "องค์รวมที่มีระเบียบ".` },
+    ],
+  },
 ];
 
 <Glossed sentences={sentences} marginalia={marginalia} />
