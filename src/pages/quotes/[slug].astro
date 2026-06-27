@@ -17,16 +17,18 @@ const { Content } = await render(entry);
 const pageTitle = entry.data.excerpt
   ? `"${entry.data.excerpt.slice(0, 60)}${entry.data.excerpt.length > 60 ? "…" : ""}" — ${site.name}`
   : `Quote — ${site.name}`;
+
+// Shared so the glossed and prose quote pages are exactly the same width.
+const shell = "mx-auto max-w-5xl px-[clamp(1rem,5vw,3rem)] py-12";
+const backLink =
+  "mb-8 inline-block font-body text-[0.563rem] tracking-[0.12em] uppercase text-muted no-underline transition-colors duration-150 hover:text-ink";
 ---
 
 {
   entry.data.glossed ? (
     <ProseLayout title={pageTitle} narrow={false}>
-      <main class="mx-auto max-w-5xl px-[clamp(1rem,5vw,3rem)] py-12">
-        <a
-          href="/quotes"
-          class="mb-8 inline-block font-body text-[0.563rem] tracking-[0.12em] uppercase text-muted no-underline transition-colors duration-150 hover:text-ink"
-        >
+      <main class={shell}>
+        <a href="/quotes" class={backLink}>
           &larr; All quotes
         </a>
 
@@ -46,12 +48,6 @@ const pageTitle = entry.data.excerpt
               {entry.data.author}
             </p>
           )}
-          <p class="mx-auto mt-6 max-w-[46ch] font-body text-[0.82rem] tracking-[0.02em] text-muted">
-            Tap a phrase — the English and Thai highlight together.
-            <span class="mt-0.5 block">
-              แตะที่วลีหนึ่ง อังกฤษและไทยจะไฮไลต์พร้อมกัน
-            </span>
-          </p>
         </header>
 
         <Content />
@@ -68,61 +64,68 @@ const pageTitle = entry.data.excerpt
       </main>
     </ProseLayout>
   ) : (
-    <ProseLayout title={pageTitle} back={{ href: "/quotes", label: "All quotes" }}>
+    <ProseLayout title={pageTitle} narrow={false}>
+      <main class={shell}>
+        <a href="/quotes" class={backLink}>
+          &larr; All quotes
+        </a>
 
-  <blockquote>
-    <span
-      aria-hidden="true"
-      class="block font-display italic leading-none text-[5rem] text-accent/25 -mb-4 -ml-1 select-none"
-      >&ldquo;</span
-    >
-    <p class="font-display italic font-light text-[clamp(1.5rem,3.2vw,2.5rem)] leading-[1.45] text-ink [overflow-wrap:anywhere] min-w-0 [text-wrap:pretty]">
-      {entry.data.excerpt}
-    </p>
-  </blockquote>
+        <article class="flex flex-col gap-8">
+          <blockquote>
+            <span
+              aria-hidden="true"
+              class="block font-display italic leading-none text-[5rem] text-accent/25 -mb-4 -ml-1 select-none"
+            >
+              &ldquo;
+            </span>
+            <p class="font-display italic font-light text-[clamp(1.5rem,3.2vw,2.5rem)] leading-[1.45] text-ink [overflow-wrap:anywhere] min-w-0 [text-wrap:pretty]">
+              {entry.data.excerpt}
+            </p>
+          </blockquote>
 
-  <div class="flex flex-col gap-1.5">
-    {entry.data.author && (
-      <cite class="block font-body not-italic text-[0.7rem] tracking-[0.14em] uppercase text-muted">
-        {entry.data.author}
-      </cite>
-    )}
-    {entry.data.source && (
-      <span class="block font-display italic text-[0.875rem] text-neutral">
-        {entry.data.source}
-      </span>
-    )}
-    {entry.data.tags && entry.data.tags.length > 0 && (
-      <ul class="flex flex-wrap gap-2 mt-2" aria-label="Tags">
-        {entry.data.tags.map((tag) => (
-          <li class="font-body text-[0.5rem] tracking-[0.1em] uppercase text-muted border border-rule px-2 py-0.5">
-            {tag}
-          </li>
-        ))}
-      </ul>
-    )}
-  </div>
+          <div class="flex flex-col gap-1.5">
+            {entry.data.author && (
+              <cite class="block font-body not-italic text-[0.7rem] tracking-[0.14em] uppercase text-muted">
+                {entry.data.author}
+              </cite>
+            )}
+            {entry.data.source && (
+              <span class="block font-display italic text-[0.875rem] text-neutral">
+                {entry.data.source}
+              </span>
+            )}
+            {entry.data.tags && entry.data.tags.length > 0 && (
+              <ul class="flex flex-wrap gap-2 mt-2" aria-label="Tags">
+                {entry.data.tags.map((tag) => (
+                  <li class="font-body text-[0.5rem] tracking-[0.1em] uppercase text-muted border border-rule px-2 py-0.5">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
 
-  {entry.body?.trim() && (
-    <div class="border-t border-rule pt-6">
-      <div
-        class="prose max-w-[65ch]"
-        style="
-          --tw-prose-body: var(--color-neutral);
-          --tw-prose-headings: var(--color-ink);
-          --tw-prose-hr: var(--color-rule);
-          --tw-prose-bullets: var(--color-neutral);
-          --tw-prose-counters: var(--color-neutral);
-          --tw-prose-links: var(--color-ink);
-          font-family: var(--font-body);
-          line-height: 1.9;
-        "
-      >
-        <Content />
-      </div>
-    </div>
-  )}
-
+          {entry.body?.trim() && (
+            <div class="border-t border-rule pt-6">
+              <div
+                class="prose max-w-[65ch]"
+                style="
+                  --tw-prose-body: var(--color-neutral);
+                  --tw-prose-headings: var(--color-ink);
+                  --tw-prose-hr: var(--color-rule);
+                  --tw-prose-bullets: var(--color-neutral);
+                  --tw-prose-counters: var(--color-neutral);
+                  --tw-prose-links: var(--color-ink);
+                  font-family: var(--font-body);
+                  line-height: 1.9;
+                "
+              >
+                <Content />
+              </div>
+            </div>
+          )}
+        </article>
+      </main>
     </ProseLayout>
   )
 }

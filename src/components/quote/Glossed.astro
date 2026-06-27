@@ -1,55 +1,221 @@
 ---
 /**
- * Interactive "glossed" reading: a passage of <Sentence>s on the left, their
- * <Marginalia> on the right. Tapping a sentence reveals its gloss.
+ * Interactive "glossed" reading — a single manuscript "leaf" split into four
+ * zones, modelled on the marginalia.html prototype:
  *
- * Sentences go in the default slot; marginalia in the `margin` slot:
+ *   ┌ The passage · English ┬ Marginalia · en ┐
+ *   ├ Translation · ไทย      ┼ Marginalia · th ┤
+ *   └────────────────────────┴─────────────────┘
  *
- * <Glossed>
- *   <Sentence id="1" th="…">…</Sentence>
- *   <Fragment slot="margin">
- *     <Marginalia id="overall" …>…</Marginalia>
- *     <Marginalia id="1" …>…</Marginalia>
- *   </Fragment>
- * </Glossed>
+ * The passage flows as continuous prose; each sentence is a tappable segment.
+ * Tapping a sentence highlights its English and Thai together and reveals the
+ * matching gloss (English in the top-right zone, Thai in the bottom-right).
+ * The `id="overall"` gloss is shown when nothing is selected.
+ *
+ * <Glossed sentences={sentences} marginalia={marginalia} />
  */
+interface SentenceItem {
+  /** Links the sentence to its <Marginalia> of the same id. */
+  id: string | number;
+  /** English text (plain). */
+  en: string;
+  /** Thai text (plain). */
+  th: string;
+}
+interface GlossItem {
+  id: string | number;
+  /** Short uppercase label, e.g. "The reproach". */
+  kicker?: string;
+  /** Thai label, e.g. "การตำหนิตน". */
+  kickerTh?: string;
+  /** English gloss; may contain <em> for accent-coloured emphasis. */
+  en: string;
+  /** Thai gloss; may contain <em>. */
+  th: string;
+}
 interface Props {
-  /** Label above the passage column. */
-  passageLabel?: string;
-  /** Label above the marginalia column. */
-  marginLabel?: string;
+  sentences: SentenceItem[];
+  marginalia: GlossItem[];
+  passageLabelEn?: string;
+  passageLabelTh?: string;
+  marginLabelEn?: string;
+  marginLabelTh?: string;
 }
 
-const { passageLabel = "The passage", marginLabel = "Marginalia" } =
-  Astro.props;
+const {
+  sentences,
+  marginalia,
+  passageLabelEn = "The passage · English",
+  passageLabelTh = "Translation · ไทย",
+  marginLabelEn = "Marginalia · en",
+  marginLabelTh = "Marginalia · th",
+} = Astro.props;
+
+// Sequence number per gloss, assigned by the reading order of the sentences.
+// "overall" (and anything without a matching sentence) gets none.
+const numberById = new Map(
+  sentences.map((s, i) => [String(s.id), String(i + 1)]),
+);
+
+const labelClass = "mb-5 text-[0.66rem] tracking-[0.32em] uppercase text-muted";
+const zonePad = "p-[clamp(1.25rem,2.6vw,2.5rem)]";
 ---
 
 <div
   data-glossed
-  class="not-prose grid grid-cols-1 border border-rule bg-paper md:grid-cols-[1.08fr_0.92fr]"
+  class="not-prose grid grid-cols-1 border border-rule bg-paper shadow-[0_18px_44px_-28px_rgba(0,0,0,0.45)] md:grid-cols-[1.08fr_0.92fr]"
 >
-  <section class="border-b border-rule p-[clamp(1.25rem,2.6vw,2.5rem)] md:border-b-0 md:border-r">
-    <p class="mb-5 text-[0.66rem] tracking-[0.32em] uppercase text-muted">
-      {passageLabel}
-    </p>
-    <div class="flex flex-col">
-      <slot />
-    </div>
-  </section>
+  {/* ── Left column: the passage (English over Thai) ── */}
+  <div class="flex min-w-0 flex-col">
+    <section class={`border-b border-dashed border-rule ${zonePad}`}>
+      <p class={labelClass}>{passageLabelEn}</p>
+      <p
+        class="passage font-display text-[clamp(1.18rem,2.3vw,1.4rem)] leading-[1.9] text-ink [text-wrap:pretty]"
+      >
+        {
+          sentences.map((s, i) => (
+            <Fragment>
+              {i > 0 ? " " : null}
+              <span
+                class="seg"
+                data-i={String(s.id)}
+                role="button"
+                tabindex="0"
+                aria-pressed="false"
+              >
+                {s.en}
+              </span>
+            </Fragment>
+          ))
+        }
+      </p>
+    </section>
 
-  <aside class="bg-paper-2 p-[clamp(1.25rem,2.6vw,2.5rem)]">
-    <p class="mb-5 text-[0.66rem] tracking-[0.32em] uppercase text-muted">
-      {marginLabel}
-    </p>
-    <div class="gloss-stack">
-      <slot name="margin" />
-    </div>
+    <section class={zonePad}>
+      <p class={labelClass}>{passageLabelTh}</p>
+      <p
+        class="passage font-body text-[clamp(1.02rem,2vw,1.16rem)] leading-[2.05] text-neutral [text-wrap:pretty]"
+      >
+        {
+          sentences.map((s, i) => (
+            <Fragment>
+              {i > 0 ? " " : null}
+              <span
+                class="seg"
+                data-i={String(s.id)}
+                role="button"
+                tabindex="0"
+                aria-pressed="false"
+              >
+                {s.th}
+              </span>
+            </Fragment>
+          ))
+        }
+      </p>
+    </section>
+  </div>
+
+  {/* ── Right column: the marginalia (English gloss over Thai gloss) ── */}
+  <aside
+    class="flex min-w-0 flex-col border-t border-dashed border-rule bg-paper-2 md:border-t-0 md:border-l md:border-solid"
+  >
+    <section class={`flex-1 border-b border-dashed border-rule ${zonePad}`}>
+      <p class={labelClass}>{marginLabelEn}</p>
+      {
+        marginalia.map((m) => (
+          <div
+            class="gloss"
+            data-i={String(m.id)}
+            hidden={String(m.id) !== "overall"}
+          >
+            <div class="mb-4 flex items-baseline gap-2.5 border-b border-rule pb-2.5">
+              {numberById.has(String(m.id)) && (
+                <span class="font-display text-[1.5rem] italic leading-none text-accent">
+                  {numberById.get(String(m.id))}
+                </span>
+              )}
+              {m.kicker && (
+                <span class="text-[0.66rem] tracking-[0.3em] uppercase text-muted">
+                  {m.kicker}
+                </span>
+              )}
+            </div>
+            <div
+              class="font-body text-[1.02rem] leading-[1.6] text-ink [&_em]:not-italic [&_em]:text-accent"
+              set:html={m.en}
+            />
+          </div>
+        ))
+      }
+    </section>
+
+    <section class={`flex-1 ${zonePad}`}>
+      <p class={labelClass}>{marginLabelTh}</p>
+      {
+        marginalia.map((m) => (
+          <div
+            class="gloss"
+            data-i={String(m.id)}
+            hidden={String(m.id) !== "overall"}
+          >
+            <div class="mb-4 flex items-baseline gap-2.5 border-b border-rule pb-2.5">
+              {numberById.has(String(m.id)) && (
+                <span class="font-display text-[1.5rem] italic leading-none text-accent">
+                  {numberById.get(String(m.id))}
+                </span>
+              )}
+              {m.kickerTh && (
+                <span class="font-body text-[0.92rem] text-neutral">
+                  {m.kickerTh}
+                </span>
+              )}
+            </div>
+            <div
+              class="font-body text-[0.95rem] leading-[1.75] text-neutral [&_em]:not-italic [&_em]:text-accent"
+              set:html={m.th}
+            />
+          </div>
+        ))
+      }
+    </section>
   </aside>
 </div>
 
 <style>
-  /* Entrance fade for the active gloss — cannot be expressed via the toggled
-     [hidden] attribute with Tailwind utilities alone. */
+  /* Tappable phrase. Cross-language hover sync (.is-hover), box-decoration-break,
+     and the entrance fade can't be expressed with Tailwind utilities alone. */
+  .seg {
+    cursor: pointer;
+    padding: 0.04em 0.1em;
+    text-decoration: underline;
+    text-decoration-color: var(--color-rule);
+    text-decoration-style: dotted;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.3em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transition:
+      background 0.2s ease,
+      color 0.2s ease,
+      text-decoration-color 0.2s ease;
+  }
+  .seg:hover,
+  .seg.is-hover {
+    background: color-mix(in oklch, var(--color-accent) 12%, transparent);
+    text-decoration-color: var(--color-accent);
+  }
+  .seg[aria-pressed="true"] {
+    background: color-mix(in oklch, var(--color-accent) 22%, transparent);
+    color: var(--color-ink);
+    text-decoration-style: solid;
+    text-decoration-color: var(--color-accent);
+  }
+  .seg:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
   .gloss:not([hidden]) {
     animation: gloss-fade 0.35s var(--ease-out, ease);
   }
@@ -64,6 +230,9 @@ const { passageLabel = "The passage", marginLabel = "Marginalia" } =
     }
   }
   @media (prefers-reduced-motion: reduce) {
+    .seg {
+      transition: none;
+    }
     .gloss:not([hidden]) {
       animation: none;
     }
@@ -71,60 +240,42 @@ const { passageLabel = "The passage", marginLabel = "Marginalia" } =
 </style>
 
 <script>
-  const ROMAN = [
-    "i",
-    "ii",
-    "iii",
-    "iv",
-    "v",
-    "vi",
-    "vii",
-    "viii",
-    "ix",
-    "x",
-    "xi",
-    "xii",
-  ];
-
   function wire(root: HTMLElement) {
     const segs = Array.from(root.querySelectorAll<HTMLElement>(".seg"));
     const glosses = Array.from(root.querySelectorAll<HTMLElement>(".gloss"));
-    const byId = new Map(glosses.map((g) => [g.dataset.i ?? "", g]));
-
-    // Number glosses to match the order their sentences appear.
-    segs.forEach((seg, i) => {
-      const gloss = byId.get(seg.dataset.i ?? "");
-      const roman = gloss?.querySelector<HTMLElement>(".roman");
-      if (roman) roman.textContent = ROMAN[i] ?? String(i + 1);
-    });
+    const ids = new Set(glosses.map((g) => g.dataset.i ?? ""));
 
     let active: string | null = null;
 
-    function show(id: string | null) {
+    function show(id: string) {
       glosses.forEach((g) => {
-        g.hidden = g.dataset.i !== (id ?? "overall");
+        g.hidden = g.dataset.i !== id;
       });
-      // Fall back to the overall note (or nothing) when id is unknown.
-      if (id !== null && !byId.has(id)) show(null);
+    }
+
+    function setHover(id: string, on: boolean) {
+      segs.forEach((s) => {
+        if (s.dataset.i === id) s.classList.toggle("is-hover", on);
+      });
     }
 
     function select(id: string) {
       if (active === id) {
         active = null;
         segs.forEach((s) => s.setAttribute("aria-pressed", "false"));
-        show(null);
+        show("overall");
         return;
       }
       active = id;
       segs.forEach((s) =>
         s.setAttribute("aria-pressed", String(s.dataset.i === id)),
       );
-      show(id);
+      show(ids.has(id) ? id : "overall");
 
       // On the stacked single-column layout, bring the revealed gloss into view.
       if (window.matchMedia("(max-width: 767px)").matches) {
-        byId
-          .get(id)
+        root
+          .querySelector<HTMLElement>(".gloss:not([hidden])")
           ?.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
     }
@@ -133,9 +284,19 @@ const { passageLabel = "The passage", marginLabel = "Marginalia" } =
       const id = seg.dataset.i;
       if (!id) return;
       seg.addEventListener("click", () => select(id));
+      seg.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          select(id);
+        }
+      });
+      seg.addEventListener("mouseenter", () => setHover(id, true));
+      seg.addEventListener("mouseleave", () => setHover(id, false));
+      seg.addEventListener("focus", () => setHover(id, true));
+      seg.addEventListener("blur", () => setHover(id, false));
     });
 
-    show(null);
+    show("overall");
   }
 
   document

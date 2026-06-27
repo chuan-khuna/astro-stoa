@@ -22,56 +22,65 @@ The full quote text in plain Markdown. No wrapper needed.
 
 ## Glossed (interactive marginalia) bodies
 
-Set `glossed: true` in frontmatter and write the body as a `<Glossed>` leaf in
-**MDX** (`.mdx`, not `.md`). The reader sees a two‑column "leaf": the passage on
-the left, marginalia on the right. Tapping a sentence highlights its English and
-Thai together and reveals the matching gloss. The `id` on each `<Sentence>` links
-it to the `<Marginalia>` with the same `id`.
+Set `glossed: true` in frontmatter and write the body as a single `<Glossed>`
+component in **MDX** (`.mdx`, not `.md`), fed two data arrays. The reader sees one
+manuscript "leaf" split into four zones:
 
-Three components live in `src/components/quote/`:
+```
+┌ The passage · English ┬ Marginalia · en ┐
+├ Translation · ไทย      ┼ Marginalia · th ┤
+└────────────────────────┴─────────────────┘
+```
 
-| Component       | Purpose                                                                 |
-| --------------- | ----------------------------------------------------------------------- |
-| `<Glossed>`     | Container. Sentences go in the default slot, marginalia in `slot="margin"`. Optional `passageLabel` / `marginLabel` props. |
-| `<Sentence>`    | One tappable line. `id` (required) links to a gloss; English is the slot, Thai is the `th` prop. |
-| `<Marginalia>`  | A gloss. `id` (required), `kicker` / `kickerTh` (short labels). English is the default slot, Thai is `slot="th"`. Use `id="overall"` for the note shown when nothing is selected. |
+The passage flows as continuous prose; each sentence is a tappable phrase.
+Tapping a phrase highlights its English and Thai together and reveals the
+matching gloss (English in the top-right zone, Thai in the bottom-right). The
+`id` on each sentence links it to the marginalia entry with the same `id`.
+
+One component lives in `src/components/quote/`:
+
+| Component   | Props                                                                                       |
+| ----------- | ------------------------------------------------------------------------------------------- |
+| `<Glossed>` | `sentences` and `marginalia` (required arrays). Optional zone labels: `passageLabelEn`, `passageLabelTh`, `marginLabelEn`, `marginLabelTh`. |
+
+**`sentences`** — array of `{ id, en, th }`. `en`/`th` are plain text.
+
+**`marginalia`** — array of `{ id, kicker?, kickerTh?, en, th }`. `en`/`th` are
+HTML strings (rendered with `set:html`). Use `id="overall"` for the note shown
+when nothing is selected; every other `id` must match a sentence `id`.
 
 Notes:
 
 - The page masthead (source, excerpt-as-title, author) is rendered from
   frontmatter, so keep `excerpt`/`author`/`source` filled in.
-- Wrap emphasis words in `<em>…</em>` — they render in the accent colour.
-- Roman numerals on each gloss are assigned automatically by sentence order.
+- Wrap emphasis words in `<em>…</em>` inside the gloss strings — they render in
+  the accent colour.
+- Roman numerals on each gloss are assigned automatically by sentence order
+  (`overall` gets none).
 
 ### Glossed example
 
 ```mdx
 ---
 author: "Marcus Aurelius"
-source: "Meditations · II.4"
+source: "Meditations 2.4"
 tags: [stoicism, time]
 excerpt: "Clear away your clouds, while there is still time."
 glossed: true
 ---
 
 import Glossed from "@/components/quote/Glossed.astro";
-import Sentence from "@/components/quote/Sentence.astro";
-import Marginalia from "@/components/quote/Marginalia.astro";
 
-<Glossed>
-  <Sentence id="1" th="จงระลึกว่าเจ้าผัดผ่อน…">Remember how long you've been putting these things off…</Sentence>
+export const sentences = [
+  { id: "1", en: `Remember how long you've been putting these things off…`, th: `จงระลึกว่าเจ้าผัดผ่อน…` },
+];
 
-  <Fragment slot="margin">
-    <Marginalia id="overall" kicker="The whole" kickerTh="ภาพรวม">
-      A private jolt Marcus gives himself…
-      <Fragment slot="th">การสะกิดตัวเองของ Marcus…</Fragment>
-    </Marginalia>
-    <Marginalia id="1" kicker="The reproach" kickerTh="การตำหนิตน">
-      A self‑reproach for procrastination…
-      <Fragment slot="th">การตำหนิตัวเองเรื่องการผัดวันประกันพรุ่ง…</Fragment>
-    </Marginalia>
-  </Fragment>
-</Glossed>
+export const marginalia = [
+  { id: "overall", kicker: "The whole", kickerTh: "ภาพรวม", en: `A private jolt Marcus gives himself…`, th: `การสะกิดตัวเองของ Marcus…` },
+  { id: "1", kicker: "The reproach", kickerTh: "การตำหนิตน", en: `A self‑reproach for <em>procrastination</em>…`, th: `การตำหนิตัวเองเรื่องการผัดวันประกันพรุ่ง…` },
+];
+
+<Glossed sentences={sentences} marginalia={marginalia} />
 ```
 
 See `src/content/quotes/marcus-aurelius-clear-your-clouds.mdx` for a full example.
