@@ -1,0 +1,110 @@
+---
+author: "Marcus Aurelius"
+source: "Meditations 2.1"
+tags: [stoicism, anger, community, human-nature]
+excerpt: "We were born to work together, like feet, like hands."
+glossed: true
+---
+
+import Glossed from "@/components/quote/Glossed.astro";
+
+export const sentences = [
+  {
+    id: "1",
+    en: `When the day begins, say to yourself: today I shall meet people who are meddling, ungrateful, arrogant, dishonest, envious, and unsociable.`,
+    th: `เมื่อเริ่มต้นวัน จงบอกตัวเองว่า วันนี้ฉันจะได้พบคนที่ชอบยุ่งเรื่องคนอื่น เนรคุณ หยิ่งยโส ไม่ซื่อ อิจฉาริษยา และไม่เป็นมิตร`,
+  },
+  {
+    id: "2",
+    en: `All this befalls them because they cannot tell good from evil.`,
+    th: `ทั้งหมดนี้เกิดกับพวกเขาเพราะพวกเขาแยกไม่ออกว่าอะไรดีอะไรชั่ว`,
+  },
+  {
+    id: "3",
+    en: `But I have seen that the good is beautiful and the bad is ugly, and that the wrongdoer himself shares my nature — not by blood or birth, but by a common mind and a common share of the divine.`,
+    th: `แต่ฉันได้เห็นแล้วว่าความดีนั้นงดงามและความชั่วนั้นน่าเกลียด และผู้ทำผิดเองก็มีธรรมชาติร่วมกับฉัน — ไม่ใช่ด้วยสายเลือดหรือชาติกำเนิด แต่ด้วยจิตที่เป็นเหตุเป็นผลและส่วนแบ่งของสิ่งศักดิ์สิทธิ์ร่วมกัน`,
+  },
+  {
+    id: "4",
+    en: `So none of them can harm me, for no one can fasten what is shameful upon me; nor can I be angry with my kinsman or hate him.`,
+    th: `ดังนั้นไม่มีใครในพวกเขาทำร้ายฉันได้ เพราะไม่มีใครทำให้ฉันแปดเปื้อนสิ่งน่าอับอายได้ และฉันก็โกรธหรือเกลียดพี่น้องของฉันไม่ได้`,
+  },
+  {
+    id: "5",
+    en: `We were born to work together, like feet, like hands, like eyelids, like the two rows of teeth.`,
+    th: `เราเกิดมาเพื่อทำงานร่วมกัน เหมือนเท้า เหมือนมือ เหมือนเปลือกตา เหมือนฟันบนล่างสองแถว`,
+  },
+  {
+    id: "6",
+    en: `To obstruct one another is therefore against nature — and to resent another and turn away from him is to obstruct him.`,
+    th: `ฉะนั้นการขัดขวางกันและกันจึงขัดต่อธรรมชาติ และการขุ่นเคืองผู้อื่นแล้วหันหลังให้เขา ก็คือการขัดขวางเขา`,
+  },
+];
+
+export const marginalia = [
+  {
+    id: "overall",
+    kicker: "The whole",
+    kickerTh: "ภาพรวม",
+    en: `Meditation 2.1 is Marcus's morning rehearsal for dealing with difficult people. He braces in advance for the worst he will meet, then disarms his own anger with two Stoic moves: such people act badly only out of <em>ignorance</em> of what is truly good, and they share the same rational, divine nature as he does — so they are his kin. Because virtue and vice live only in one's own choices, no outsider can truly harm or shame him. And since humans are made for cooperation, like parts of one body, to fight or resent one another is to act against nature itself.`,
+    th: `บทที่ 2.1 คือการซ้อมใจยามเช้าของ Marcus สำหรับการรับมือกับคนยากๆ เขาเตรียมใจล่วงหน้าว่าจะเจอคนแบบแย่ที่สุด แล้วปลดอาวุธความโกรธของตัวเองด้วยสองหลักคิดสโตอิก: คนเหล่านั้นทำผิดเพราะ <em>ความไม่รู้</em> ว่าอะไรดีอะไรชั่วเท่านั้น และพวกเขามีธรรมชาติที่เป็นเหตุเป็นผลและศักดิ์สิทธิ์ร่วมกับเขา จึงเป็นเหมือนญาติพี่น้อง เพราะคุณธรรมและความชั่วอยู่ที่การเลือกของเราเองล้วนๆ ไม่มีคนนอกคนใดทำร้ายหรือทำให้เราเสื่อมเสียได้จริง และเพราะมนุษย์ถูกสร้างมาเพื่อร่วมมือกันเหมือนอวัยวะของร่างกายเดียว การทะเลาะหรือเกลียดชังกันจึงเป็นการขัดต่อธรรมชาติเอง`,
+  },
+  {
+    id: "1",
+    kicker: "The forecast",
+    kickerTh: "การเตรียมใจ",
+    en: `Marcus opens by rehearsing the worst in advance — a Stoic exercise called <em>praemeditatio malorum</em>, the foreseeing of troubles. Naming the difficult people you will meet before the day starts means none of them can catch you off guard or strike a fresh shock of anger.`,
+    th: `Marcus เปิดด้วยการ "ซ้อม" สิ่งเลวร้ายไว้ล่วงหน้า เป็นการฝึกแบบสโตอิกที่เรียกว่า <em>praemeditatio malorum</em> (การคาดการณ์ความทุกข์ไว้ก่อน) การเอ่ยถึงคนยากๆ ที่จะเจอตั้งแต่ก่อนวันเริ่ม ทำให้ไม่มีใครทำให้เราตั้งตัวไม่ทันหรือสะดุ้งโกรธขึ้นมาใหม่ได้`,
+    footnotes: [
+      {
+        term: "praemeditatio malorum",
+        en: `Latin, "premeditation of evils" — deliberately picturing hardships in advance so they lose their power to shock.`,
+        th: `ภาษาละติน แปลว่า "การไตร่ตรองความเลวร้ายไว้ล่วงหน้า" — การจงใจนึกภาพความยากลำบากไว้ก่อน เพื่อให้มันหมดพลังที่จะทำให้เราตกใจ`,
+      },
+    ],
+  },
+  {
+    id: "2",
+    kicker: "Their ignorance",
+    kickerTh: "ความไม่รู้ของเขา",
+    en: `The reason they act badly is <em>ignorance</em>, not malice aimed at you. For the Stoics no one does wrong willingly; bad action flows from a mistaken view of what is genuinely good. Seeing their fault as a kind of blindness makes pity more natural than rage.`,
+    th: `เหตุที่พวกเขาทำตัวแย่คือ <em>ความไม่รู้</em> ไม่ใช่ความร้ายที่จงใจเล็งมาที่เรา สำหรับสโตอิก ไม่มีใครทำผิดด้วยความเต็มใจ การกระทำที่เลวมาจากความเข้าใจผิดว่าอะไรคือสิ่งดีแท้จริง เมื่อมองความผิดของเขาเป็นเหมือนการตาบอด ความสงสารย่อมเกิดง่ายกว่าความโกรธ`,
+  },
+  {
+    id: "3",
+    kicker: "The kinship",
+    kickerTh: "ความเป็นพี่น้อง",
+    en: `The turn back to himself. Because he knows good and bad rightly, he is not at the mercy of others. And the offender is <em>kin</em> — sharing the same reason (<em>Logos</em>) and the same fragment of the divine. This echoes 2.4: every mind is an emanation of the one cosmic reason, so to despise another is to despise a piece of the same source.`,
+    th: `จุดที่หันกลับมาที่ตัวเอง เพราะเขารู้จักดีและชั่วอย่างถูกต้อง เขาจึงไม่ตกอยู่ใต้อำนาจของผู้อื่น และผู้ทำผิดก็เป็น <em>ญาติ</em> — มีเหตุผล (<em>Logos</em>) และเศษเสี้ยวของสิ่งศักดิ์สิทธิ์ร่วมกัน จุดนี้สะท้อนกับ 2.4: จิตทุกดวงคือสิ่งที่แผ่ออกมาจากเหตุผลหนึ่งเดียวของจักรวาล การดูแคลนผู้อื่นจึงเท่ากับดูแคลนชิ้นส่วนที่มาจากต้นกำเนิดเดียวกัน`,
+    footnotes: [
+      {
+        term: "Logos",
+        en: `The rational principle ordering the universe — also named Nature, God, or Zeus; the same reason your own mind partakes in.`,
+        th: `หลักการแห่งเหตุผลที่จัดระเบียบจักรวาล — เรียกได้ว่าธรรมชาติ พระเจ้า หรือซุส และเป็นเหตุผลเดียวกับที่จิตของเจ้ามีส่วนร่วมอยู่`,
+      },
+    ],
+  },
+  {
+    id: "4",
+    kicker: "Beyond harm",
+    kickerTh: "เหนือการทำร้าย",
+    en: `The core Stoic claim: real harm is only <em>moral</em> harm, and only you can corrupt your own character. Others can touch your body or your circumstances, but they cannot make you shameful without your consent. If they cannot truly harm you, anger loses its ground.`,
+    th: `ข้ออ้างแกนกลางของสโตอิก: ความเสียหายที่แท้จริงคือความเสียหายทาง <em>ศีลธรรม</em> และมีแต่ตัวเราเท่านั้นที่ทำให้อุปนิสัยของตัวเองเสื่อมได้ ผู้อื่นกระทบร่างกายหรือสถานการณ์ของเราได้ แต่ทำให้เราน่าอับอายไม่ได้หากเราไม่ยินยอม เมื่อเขาทำร้ายเราไม่ได้จริง ความโกรธก็ไม่มีที่ยืน`,
+  },
+  {
+    id: "5",
+    kicker: "Made to cooperate",
+    kickerTh: "เกิดมาเพื่อร่วมมือ",
+    en: `The famous body image. Humans are parts of a single organism — society — built to function together. Teeth and eyelids work in pairs without rivalry; that pairing is the model for how people are meant to relate to one another.`,
+    th: `ภาพเปรียบเทียบกับร่างกายอันโด่งดัง มนุษย์เป็นส่วนหนึ่งของสิ่งมีชีวิตเดียว — สังคม — ที่ถูกสร้างให้ทำงานร่วมกัน ฟันและเปลือกตาทำงานเป็นคู่โดยไม่แข่งขันกัน การจับคู่เช่นนั้นคือแบบอย่างของวิธีที่มนุษย์ควรสัมพันธ์กัน`,
+  },
+  {
+    id: "6",
+    kicker: "The conclusion",
+    kickerTh: "บทสรุป",
+    en: `The logical close: if we are made to cooperate, then working against each other violates our own nature. Crucially, <em>anger itself</em> counts as obstruction — turning away in resentment already breaks the cooperation we exist for. So mastering your anger is not weakness but living in accordance with nature.`,
+    th: `บทสรุปเชิงเหตุผล: ถ้าเราถูกสร้างมาเพื่อร่วมมือกัน การทำตัวเป็นปฏิปักษ์ต่อกันย่อมขัดต่อธรรมชาติของเราเอง สำคัญคือ <em>ความโกรธเอง</em> นับเป็นการขัดขวาง — การหันหลังให้ด้วยความขุ่นเคืองก็ทำลายความร่วมมือที่เราดำรงอยู่เพื่อมันแล้ว ดังนั้นการเป็นนายเหนือความโกรธของตัวเองจึงไม่ใช่ความอ่อนแอ แต่คือการใช้ชีวิตให้สอดคล้องกับธรรมชาติ`,
+  },
+];
+
+<Glossed sentences={sentences} marginalia={marginalia} />
